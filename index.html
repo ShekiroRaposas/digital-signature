@@ -3,25 +3,91 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1136">
 <title>Digital Signature - Shekiro R. Raposas, MIS, LPT</title>
 <meta name="description" content="Digital signature of Shekiro R. Raposas, MIS, LPT.">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="sora.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:Sora;src:url(sora.woff2) format("woff2");font-weight:100 800;font-display:swap}
+:root{--ink:#0a1136;--paper:#f3f5ff;--gold:#ffb454;--blue:#7f9aff;--write:cubic-bezier(.6,.05,.3,1)}
 *{box-sizing:border-box;margin:0}
-body{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px 16px;background:#e9edf3;color:#14213d;font-family:Sora,system-ui,sans-serif}
-main{width:100%;max-width:760px;background:#fff;border-top:6px solid #1d4ed8;padding:clamp(40px,9vw,80px) clamp(16px,6vw,64px);text-align:center}
-h1{font-size:clamp(15px,4.7vw,36px);font-weight:700;letter-spacing:-.01em;white-space:nowrap;padding-bottom:16px;border-bottom:2px solid #14213d}
-p{margin-top:14px;font-size:18px;font-weight:600;color:#1d4ed8}
-a{display:inline-flex;align-items:center;min-height:48px;margin-top:28px;font-size:clamp(18px,5vw,22px);color:#14213d;text-decoration:none}
-a:hover{text-decoration:underline}
-a:focus-visible{outline:3px solid #1d4ed8;outline-offset:6px}
+html,body{height:100%}
+body{background:radial-gradient(120% 90% at 50% 50%,#15205c 0%,var(--ink) 62%,#060a22 100%) fixed;color:var(--paper);font-family:Sora,system-ui,sans-serif;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+main{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 5vw;text-align:center;pointer-events:none}
+.sign{position:relative;padding-bottom:clamp(12px,1.6vw,22px)}
+h1{font-size:min(5.4vw,78px);font-weight:750;line-height:1.2;letter-spacing:-.02em;white-space:nowrap;animation:write 2.2s .5s var(--write) both}
+h1 span{color:var(--gold);font-weight:400}
+.line{position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--paper) 55%,var(--gold));transform-origin:left;animation:line 2.2s .5s var(--write) both}
+.nib{position:absolute;bottom:-5px;left:0;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#fff;box-shadow:0 0 14px 5px var(--gold),0 0 70px 26px rgba(255,180,84,.45);animation:nib 2.2s .5s var(--write) both,out .7s 2.7s ease-out forwards}
+p{margin-top:clamp(14px,1.8vw,24px);font-size:clamp(17px,1.9vw,24px);font-weight:500;color:#c9d4ff;animation:show .8s 2.5s ease-out both}
+a{pointer-events:auto;display:inline-flex;align-items:center;gap:12px;min-height:56px;margin-top:clamp(26px,3.4vw,44px);padding:0 28px;border-radius:28px;background:var(--gold);color:#1c1503;font-size:clamp(18px,1.8vw,23px);font-weight:650;text-decoration:none;font-variant-numeric:tabular-nums;animation:show .8s 2.8s ease-out both;transition:background .2s,box-shadow .3s}
+a svg{width:20px;height:20px;flex:none}
+a:hover{background:#fff;box-shadow:0 0 60px 6px rgba(255,180,84,.5)}
+a:active{background:#ffd9a3}
+a:focus-visible{outline:3px solid #fff;outline-offset:5px}
+@keyframes write{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% -2% -20% 0)}}
+@keyframes line{from{transform:scaleX(0)}}
+@keyframes nib{from{left:0}to{left:100%}}
+@keyframes out{to{opacity:0;transform:scale(3)}}
+@keyframes show{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){h1,.line,p,a{animation:none}.nib{display:none}}
 </style>
 </head>
 <body>
+<canvas id="c" aria-hidden="true"></canvas>
 <main>
-  <h1>SHEKIRO R. RAPOSAS, MIS, LPT</h1>
+  <div class="sign"><h1>SHEKIRO R. RAPOSAS, <span>MIS, LPT</span></h1><i class="line"></i><i class="nib"></i></div>
   <p>Digital signature</p>
-  <a href="tel:+639922814030" aria-label="Call +63 992 281 4030">+63 992 281 4030</a>
+  <a href="tel:+639922814030" aria-label="Call +63 992 281 4030"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></svg>+63 992 281 4030</a>
 </main>
+<script>
+/* Two inks of fine lines weave across the screen, part around the name,
+   bend toward the pointer, and ripple where you tap. */
+(function(){
+  var c=document.getElementById('c'),g=c.getContext('2d'),W,H,blue,gold,
+      calm=matchMedia('(prefers-reduced-motion: reduce)').matches,
+      m={x:0,y:0,f:0,on:0},rip=[],N=30,raf=0;
+  function ink(rgb){var q=g.createLinearGradient(0,0,W,0);
+    q.addColorStop(0,'rgba('+rgb+',.75)');q.addColorStop(.5,'rgba('+rgb+',.34)');q.addColorStop(1,'rgba('+rgb+',.75)');return q;}
+  function size(){var d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;g.setTransform(d,0,0,d,0,0);
+    blue=ink('127,154,255');gold=ink('255,180,84');if(calm)draw(9000);}
+  function draw(now){
+    var t=now/1000,open=calm?1:Math.min(1,t/2.6),wide=W>760,cy=H/2,step=wide?8:6,
+        gap=(wide?Math.min(H*.25,W*.17):135)*(1-Math.pow(1-open,3)),reach=wide?W*.62:W*.9,
+        spread=Math.max(60,H/2-gap)*.92,k=wide?7.5/W:5/W,fam,i,x,j;
+    m.f+=(m.on-m.f)*.06;
+    rip=rip.filter(function(r){return now-r.t<2400;});
+    g.clearRect(0,0,W,H);g.lineWidth=.9;
+    for(fam=0;fam<2;fam++){
+      g.strokeStyle=fam?gold:blue;var dir=fam?-1:1;
+      for(i=0;i<N;i++){
+        var up=i%2?1:-1,u=(i+.5)/N;
+        g.beginPath();
+        for(x=-step;x<=W+step;x+=step){
+          var dx=(x-W/2)/reach,e=Math.exp(-dx*dx*dx*dx),
+              a=x*k*6.283*.5*dir+t*.28*dir+u*4.2+fam*1.3,
+              y=cy+up*(gap*e+spread*u*(.42+.58*Math.pow(Math.sin(a*.5+fam),2)))+Math.sin(a*2)*16*(1-e*.5);
+          if(m.f>.01){var px=x-m.x,py=y-m.y,q=Math.exp(-(px*px+py*py)/26000);y+=py/Math.sqrt(py*py+2500)*q*60*m.f;}
+          for(j=0;j<rip.length;j++){var r=rip[j],age=(now-r.t)/2400,ds=Math.sqrt((x-r.x)*(x-r.x)+(y-r.y)*(y-r.y))-age*Math.max(W,H)*.8;
+            y+=Math.exp(-ds*ds/3600)*38*(1-age)*Math.sin(ds/22);}
+          x<0?g.moveTo(x,y):g.lineTo(x,y);
+        }
+        g.stroke();
+      }
+    }
+  }
+  function loop(n){draw(n);raf=requestAnimationFrame(loop);}
+  addEventListener('resize',size);size();
+  if(calm)return;
+  addEventListener('pointermove',function(e){m.x=e.clientX;m.y=e.clientY;m.on=1;},{passive:true});
+  addEventListener('pointerdown',function(e){m.x=e.clientX;m.y=e.clientY;m.on=1;rip.push({x:e.clientX,y:e.clientY,t:performance.now()});if(rip.length>4)rip.shift();},{passive:true});
+  addEventListener('pointerup',function(e){if(e.pointerType!=='mouse')m.on=0;});
+  addEventListener('pointercancel',function(){m.on=0;});
+  document.documentElement.addEventListener('pointerleave',function(){m.on=0;});
+  document.addEventListener('visibilitychange',function(){cancelAnimationFrame(raf);if(!document.hidden)raf=requestAnimationFrame(loop);});
+  raf=requestAnimationFrame(loop);
+})();
+</script>
 </body>
 </html>
